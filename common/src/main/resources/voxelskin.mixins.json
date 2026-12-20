@@ -1,0 +1,27 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "io.github.speechlessmanbilibili.voxelskin.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": [
+    "AvatarRendererMixin",
+    "EmfModelPartMixin",
+    "ModelMixin",
+    "ModelPartMixin",
+    "PlayerHeadSpecialRendererMixin",
+    "PlayerModelAccessor",
+    "PlayerModelMixin",
+    "RenderSetupAccessor",
+    "RenderSetupTextureBindingMixin",
+    "RenderTypeAccessor",
+    "SkullBlockRendererMixin",
+    "SkullModelAccessor",
+    "SkullModelMixin",
+    "SkullModelStateMixin",
+    "TextureManagerAccessor",
+    "TextureManagerMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

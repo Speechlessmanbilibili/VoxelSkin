@@ -1,0 +1,28 @@
+version = 1
+
+# 默认规则：仓库内所有第一方源码、资源、配置与文档均采用 LGPL-3.0-or-later
+[[annotations]]
+path = "**"
+precedence = "closest"
+SPDX-FileCopyrightText = "2026 Speechlessmanbilibili"
+SPDX-License-Identifier = "LGPL-3.0-or-later"
+
+# 根目录随附协议正文归属 Free Software Foundation, Inc.
+[[annotations]]
+path = ["LICENSE"]
+precedence = "override"
+SPDX-FileCopyrightText = "2007 Free Software Foundation, Inc."
+SPDX-License-Identifier = "LGPL-3.0-or-later"
+
+[[annotations]]
+path = ["COPYING.GPL"]
+precedence = "override"
+SPDX-FileCopyrightText = "2007 Free Software Foundation, Inc."
+SPDX-License-Identifier = "GPL-3.0-or-later"
+
+# 上游 Gradle Wrapper 归属 Gradle Inc.，采用 Apache-2.0
+[[annotations]]
+path = ["gradlew", "gradlew.bat", "gradle/wrapper/**"]
+precedence = "closest"
+SPDX-FileCopyrightText = "Gradle Inc."
+SPDX-License-Identifier = "Apache-2.0"

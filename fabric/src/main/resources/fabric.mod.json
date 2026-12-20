@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "id": "${mod_id}",
+  "version": "${mod_version}",
+  "name": "${mod_name}",
+  "description": "Standalone high-definition 3D skin layer renderer supporting 64x, 128x, 256x, and 512x player skins (including CustomSkinLoader HD skins), first-person sleeves, player heads, greedy meshing, and translucent outer layers.",
+  "authors": [
+    "${mod_author}"
+  ],
+  "contact": {
+    "homepage": "https://github.com/Speechlessmanbilibili/VoxelSkin",
+    "sources": "https://github.com/Speechlessmanbilibili/VoxelSkin",
+    "issues": "https://github.com/Speechlessmanbilibili/VoxelSkin/issues"
+  },
+  "license": "${mod_license}",
+  "icon": "assets/${mod_id}/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "io.github.speechlessmanbilibili.voxelskin.fabric.VoxelSkinFabric"
+    ],
+    "modmenu": [
+      "io.github.speechlessmanbilibili.voxelskin.fabric.VoxelSkinModMenuIntegration"
+    ]
+  },
+  "mixins": [
+    "${mod_id}.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=${fabric_loader_version}",
+    "minecraft": "~${minecraft_version}",
+    "java": ">=25"
+  },
+  "suggests": {
+    "modmenu": "*"
+  }
+}

@@ -1,0 +1,82 @@
+plugins {
+    id 'net.neoforged.moddev' version "${moddev_version}"
+}
+
+version = "${minecraft_version}-${mod_version}-neoforge"
+
+base {
+    archivesName = mod_archive_name
+}
+
+repositories {
+    maven {
+        name = 'NeoForged'
+        url = 'https://maven.neoforged.net/releases/'
+    }
+}
+
+neoForge {
+    version = neoforge_version
+
+    mods {
+        "${mod_id}" {
+            sourceSet sourceSets.main
+        }
+    }
+}
+
+dependencies {
+    testImplementation "org.junit.jupiter:junit-jupiter:${junit_version}"
+    testImplementation 'com.google.code.gson:gson:2.11.0'
+    testImplementation 'org.slf4j:slf4j-simple:2.0.16'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+sourceSets {
+    test {
+        java.srcDir rootProject.file('common/src/test/java')
+    }
+}
+
+tasks.named('test', Test).configure {
+    useJUnitPlatform()
+    def externalSkin = System.getProperty('voxelskin.test.skin')
+    if (externalSkin != null && !externalSkin.isBlank()) {
+        systemProperty 'voxelskin.test.skin', externalSkin
+    }
+    testLogging {
+        showStandardStreams = true
+        events 'passed', 'failed', 'skipped'
+    }
+}
+
+processResources {
+    def props = [
+            mod_id     : mod_id,
+            mod_name   : mod_name,
+            mod_version: mod_version,
+            mod_author : mod_author,
+            mod_license: mod_license
+    ]
+    inputs.properties props
+    filesMatching(['META-INF/neoforge.mods.toml']) {
+        expand props
+    }
+}
+
+tasks.named('jar', Jar).configure {
+    from(rootProject.file('LICENSE')) {
+        into 'META-INF'
+    }
+    from(rootProject.file('COPYING.GPL')) {
+        into 'META-INF'
+    }
+    manifest {
+        attributes(
+                'Implementation-Title'  : mod_name,
+                'Implementation-Version': mod_version,
+                'Implementation-Vendor' : mod_author,
+                'License'               : mod_license
+        )
+    }
+}
